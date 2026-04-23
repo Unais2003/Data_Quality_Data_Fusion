@@ -1,0 +1,201 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "54fbe7b1",
+   "metadata": {},
+   "source": [
+    "# KAGGLE Challenge - Water Channel Detection\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f32c60d4",
+   "metadata": {},
+   "source": [
+    "Data for this task provided by Jakob Abermann and Jakob Steiner, University of Graz."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5713aa1c",
+   "metadata": {},
+   "source": [
+    "Work in teams of 2.\n",
+    "Group members:\n",
+    "1.\n",
+    "2. \n",
+    "\n",
+    "### Data Info:\n",
+    "You are provided with a snippet from a glacial surface image of a glacier in north-western Greenland. The image was taken by a satellite and has a resolution of 0.5 m per pixel. Your task is to try to **detect the water channels** on this glacial surface as good as possible. \n",
+    "In order to evaluate your efforts, you also have a `ground truth` image, where the water channels were mapped manually by hydrologist Jakob Steiner. Furthermore, you are provided with a function that evaluates your result and outputs some evaluation metrics and a visualization. \n",
+    "\n",
+    "### Kaggle Challenge:\n",
+    "Register:\n",
+    "https://www.kaggle.com/t/b8522a9b6bbfe1141e55e8589ffa024f  \n",
+    "For the Kaggle challenge, you must apply your method to the FULL glacial surface image (kind of like a test set). Upload your attempts to Kaggle and see how well you did.\n",
+    "\n",
+    "### Task:\n",
+    "- Apply yourself and try different image processing methods (and combinations of methods) to find the best detection of the water channels that you can. Work together, discuss, try and try again.\n",
+    "- Regularly upload your results to Kaggle to see how well you are doing.\n",
+    "- Be ready to show and explain your work to us in class on **7th May 2026** (in detail! we want to know which methods you used, how they work, how you found ideal parameters etc.)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b828ff80",
+   "metadata": {},
+   "source": [
+    "# Channel Detection \n",
+    "## Preparations"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "deec0682",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import cv2\n",
+    "import pandas as pd\n",
+    "from utils import (\n",
+    "    detection_metrics,\n",
+    "    display_colorimg,\n",
+    "    display_img,\n",
+    "    display_sbs,\n",
+    "    kaggle_submission,\n",
+    "    show_image_with_grayscale_channels,\n",
+    ")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cc686bcb",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Read in and view the images\n",
+    "glacier = cv2.imread('../data/glacier.png', cv2.IMREAD_GRAYSCALE)\n",
+    "truth = cv2.imread('../data/channels.png', cv2.IMREAD_GRAYSCALE)\n",
+    "display_sbs(glacier, truth)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "532c96b1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#option to overlay detection on glacial image\n",
+    "show_image_with_grayscale_channels(glacier, truth)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "90a9dd09",
+   "metadata": {},
+   "source": [
+    "### BASELINE detection"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f80215af",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# example detection - baseline with simple Canny edge detection and no other processing\n",
+    "canny = cv2.Canny(glacier, 75, 150)\n",
+    "display_img(canny)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "61b4d78f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "vis, metrics = detection_metrics(canny, truth, glacier)\n",
+    "df = pd.DataFrame(metrics.items(), columns=[\"Metric\", \"Value\"])\n",
+    "print(df.to_string(index=False))\n",
+    "display_colorimg(vis)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7a380193",
+   "metadata": {},
+   "source": [
+    "### More sophisticated attempts"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "efc79c12",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "### your fancy attempts here :)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "be94f7df",
+   "metadata": {},
+   "source": [
+    "### Kaggle Submission - FULL image"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "172f06d9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "glacier_full = cv2.imread(\"../data/glacier_FULL.png\", cv2.IMREAD_GRAYSCALE)\n",
+    "# apply same methods as before (use a function if there are more steps)\n",
+    "canny_full = cv2.Canny(glacier_full, 75, 150) "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b9d5a5db",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# kaggle submission function adds an ID column named \"row\" to the results\n",
+    "# give your submissions meaningful names so you find them again \n",
+    "kaggle_submission(canny_full, \"test_submission.csv\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "fhj-lehre (3.12.12)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.12"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

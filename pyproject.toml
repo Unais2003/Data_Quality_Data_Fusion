@@ -1,0 +1,18 @@
+[project]
+name = "data-quality-and-fusion"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ipython>=9.11.0",
+    "librosa>=0.11.0",
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.3",
+    "opencv-python>=4.13.0.92",
+    "pandas>=3.0.1",
+    "scikit-image>=0.26.0",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+    "torch>=2.11.0",
+    "torchaudio>=2.11.0",
+    "torchvision>=0.26.0",
+]
